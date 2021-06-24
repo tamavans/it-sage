@@ -16,7 +16,7 @@ public enum GetFacturesManage {
 
     private static final Logger logger = Logger.getLogger(GetFacturesManage.class);
 
-    public String serialice(String key, String factura) {
+    public String serialice(String key, String factura, String societat) {
         StringBuilder sbuild = new StringBuilder(
                 "<SOAP-ENV:Envelope xmlns:SOAP-ENV=\"http://schemas.xmlsoap.org/soap/envelope/\"> <SOAP-ENV:Header/> <SOAP-ENV:Body> ");
         sbuild.append("<ns2:GetFactures xmlns:ns2=\"http://www.estabanell.cat/\"> ");
@@ -24,7 +24,8 @@ public enum GetFacturesManage {
         sbuild.append("<ns2:Key>").append(key).append("</ns2:Key>");
         sbuild.append("<ns2:Pagina>1</ns2:Pagina> <ns2:RegitresPagina>1</ns2:RegitresPagina> <ns2:Pagina>1</ns2:Pagina>");
         sbuild.append("<ns2:NumeroFactura>").append(factura).append("</ns2:NumeroFactura> ");
-        sbuild.append("<ns2:Societat>RFER</ns2:Societat> </ns2:GetFactures> </SOAP-ENV:Body> </SOAP-ENV:Envelope>");
+        sbuild.append("<ns2:Societat>").append(societat).append("</ns2:Societat> </ns2:GetFactures> </SOAP-ENV:Body> </SOAP-ENV:Envelope>");
+        logger.info(sbuild.toString());
         return sbuild.toString();
     }
 

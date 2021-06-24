@@ -21,9 +21,10 @@ import es.gossan.sage.dto.SClienteDTO;
 
 public enum AddClientManage {
     instance;
+
     private static final Logger logger = Logger.getLogger(AddClientManage.class);
 
-    public String serialice(String key, SClienteDTO dto) {
+    public String serialice(String key, SClienteDTO dto, String societat) {
         StringBuilder sbuild = new StringBuilder("<soap:Envelope  xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">");
         sbuild.append("<soap:Body> ");
         sbuild.append("<AddClient xmlns=\"http://www.estabanell.cat/\">");
@@ -40,7 +41,7 @@ public enum AddClientManage {
         if ("430003".equalsIgnoreCase(dto.getCatCliente())) {
             sbuild.append("<Categoria>").append("C003").append("</Categoria>");
         }
-        sbuild.append("<Societat>").append("RFER").append("</Societat>");
+        sbuild.append("<Societat>").append(societat).append("</Societat>");
         sbuild.append("<NomClient>").append(UtilSage.instance.getName(dto)).append("</NomClient>");
         sbuild.append("<PaisCodi>").append(dto.getfPais()).append("</PaisCodi>");
         sbuild.append("<Idioma>").append(StringUtils.isBlank(dto.getIdioma()) ? "" : dto.getIdioma()).append("</Idioma>");
@@ -93,6 +94,7 @@ public enum AddClientManage {
         sbuild.append("<CNAE>").append("9810").append("</CNAE>");
 
         sbuild.append("</AddClient> </soap:Body> </soap:Envelope>");
+        logger.info(sbuild.toString());
         return sbuild.toString();
     }
 

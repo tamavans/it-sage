@@ -21,9 +21,10 @@ import es.gossan.sage.dto.SMandatoDTO;
 
 public enum AddDomContracteManage {
     instance;
+
     private static final Logger logger = Logger.getLogger(AddDomContracteManage.class);
 
-    public String serialice(String key, SMandatoDTO mandato) {
+    public String serialice(String key, SMandatoDTO mandato, String societat) {
         StringBuilder sbuild = new StringBuilder("<soap:Envelope  xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">");
         sbuild.append("<soap:Body> ");
         sbuild.append("<AddDomContracte  xmlns=\"http://www.estabanell.cat/\">");
@@ -31,7 +32,7 @@ public enum AddDomContracteManage {
         sbuild.append("<Key>").append(key).append("</Key>");
 
         sbuild.append("<ClientCodi>").append(mandato.getBpcNum()).append("</ClientCodi>");
-        sbuild.append("<Societat>").append("RFER").append("</Societat>");
+        sbuild.append("<Societat>").append(societat).append("</Societat>");
         sbuild.append("<Contracte>").append(mandato.getContrato()).append("</Contracte>");
 
         sbuild.append("<ESIT_DadesBancSAGEX3>");
@@ -47,6 +48,7 @@ public enum AddDomContracteManage {
         sbuild.append("<ReferMandat>").append(mandato.getRefRemesa()).append("</ReferMandat>");
 
         sbuild.append("</AddDomContracte> </soap:Body> </soap:Envelope>");
+        logger.info(sbuild.toString());
         return sbuild.toString();
     }
 
