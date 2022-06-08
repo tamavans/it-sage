@@ -32,14 +32,14 @@ public enum AddClientManage {
         sbuild.append("<Key>").append(key).append("</Key>");
 
         if ("430001".equalsIgnoreCase(dto.getCatCliente())) {
-            sbuild.append("<Categoria>").append("C001").append("</Categoria>");
+            sbuild.append("<Categoria>").append("4301").append("</Categoria>");
         }
         if ("430002".equalsIgnoreCase(dto.getCatCliente()) || "430000".equalsIgnoreCase(dto.getCatCliente())
                 || "10018".equalsIgnoreCase(dto.getCatCliente())) {
-            sbuild.append("<Categoria>").append("C002").append("</Categoria>");
+            sbuild.append("<Categoria>").append("4302").append("</Categoria>");
         }
         if ("430003".equalsIgnoreCase(dto.getCatCliente())) {
-            sbuild.append("<Categoria>").append("C003").append("</Categoria>");
+            sbuild.append("<Categoria>").append("4303").append("</Categoria>");
         }
         sbuild.append("<Societat>").append(societat).append("</Societat>");
         sbuild.append("<NomClient>").append(UtilSage.instance.getName(dto)).append("</NomClient>");
