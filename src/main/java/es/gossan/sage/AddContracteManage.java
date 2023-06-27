@@ -21,6 +21,7 @@ import es.gossan.sage.dto.SClienteDTO;
 
 public enum AddContracteManage {
     instance;
+
     private static final Logger logger = Logger.getLogger(AddContracteManage.class);
 
     public String serialice(String key, SClienteDTO dto) {
@@ -78,11 +79,12 @@ public enum AddContracteManage {
         sbuild.append("<CNAE>").append("9810").append("</CNAE>");
 
         sbuild.append("</AddContracte> </soap:Body> </soap:Envelope>");
+        logger.info("REQUEST: " + sbuild.toString());
         return sbuild.toString();
     }
 
     public String deserialize(String xml) throws GSException {
-        logger.info("RES: " + xml);
+        logger.info("RESPONSE: " + xml);
         if (xml != null && xml.trim().length() > 0) {
             try {
                 DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
