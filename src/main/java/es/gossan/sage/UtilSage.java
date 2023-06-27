@@ -37,7 +37,7 @@ public enum UtilSage {
     }
 
     public String getCodDireccion(SClienteDTO dto, String tipo) {
-        return "T" + dto.getnContrato() + tipo;
+        return dto.getnContrato() + tipo;
         // return String.valueOf(dto.getCodCliente());
     }
 
