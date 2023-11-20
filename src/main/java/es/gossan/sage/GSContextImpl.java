@@ -145,9 +145,9 @@ public class GSContextImpl implements GSContext {
     }
 
     @Override
-    public int pagarFactura(String factura) throws GSException {
+    public int pagarFactura(String factura, String banc) throws GSException {
         try {
-            HttpResponse response = HTTPUtils.client.send(METHOD.POST, headers(), urlService, PaymentManage.instance.serialice(key, factura),
+            HttpResponse response = HTTPUtils.client.send(METHOD.POST, headers(), urlService, PaymentManage.instance.serialice(key, factura, banc),
                     contentType);
             if (response != null && response.getStatusLine().getStatusCode() == HttpStatus.SC_OK) {
                 return PaymentManage.instance.deserialize(HTTPUtils.client.readResponse(response));

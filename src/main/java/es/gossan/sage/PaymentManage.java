@@ -10,14 +10,16 @@ import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathFactory;
 
+import org.apache.commons.lang3.StringUtils;
 import org.apache.log4j.Logger;
 import org.w3c.dom.Document;
 
 public enum PaymentManage {
     instance;
+
     private static final Logger logger = Logger.getLogger(PaymentManage.class);
 
-    public String serialice(String key, String factura) {
+    public String serialice(String key, String factura, String banc) {
         StringBuilder sbuild = new StringBuilder(
                 "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:est=\"http://www.estabanell.cat/\"> <soapenv:Header/> <soapenv:Body> <est:AddPagament>");
 
@@ -29,14 +31,17 @@ public enum PaymentManage {
         sbuild.append("<est:TipusPagament>CTAV</est:TipusPagament>");
         sbuild.append("<est:Usuari>GOS</est:Usuari>");
 
+        if (StringUtils.isNotBlank(banc))
+            sbuild.append("<est:Banc>").append(banc).append("</est:Banc>");
+
         sbuild.append("</est:AddPagament> </soapenv:Body> </soapenv:Envelope>");
-        System.out.println("SER: "+ sbuild.toString());
+        System.out.println("SER: " + sbuild.toString());
         return sbuild.toString();
     }
 
     public int deserialize(String xml) {
         int estado = -1;
-        System.out.println("RES: "+xml);
+        System.out.println("RES: " + xml);
         logger.info("RES: " + xml);
         if (xml == null || xml.trim().length() == 0)
             estado = -1;

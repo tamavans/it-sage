@@ -26,5 +26,5 @@ public interface GSContext {
 
     int getStatusFactures(String factura) throws GSException;
 
-    int pagarFactura(String factura) throws GSException;
+    int pagarFactura(String factura, String banc) throws GSException;
 }
