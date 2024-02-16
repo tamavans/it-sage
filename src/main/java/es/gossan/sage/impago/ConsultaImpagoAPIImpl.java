@@ -1,24 +1,25 @@
 package es.gossan.sage.impago;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
 import org.apache.commons.lang3.StringUtils;
-import org.apache.http.Consts;
-import org.apache.http.HttpResponse;
-import org.apache.http.HttpStatus;
-import org.apache.http.entity.ContentType;
+import org.apache.hc.core5.http.ClassicHttpResponse;
+import org.apache.hc.core5.http.ContentType;
+import org.apache.hc.core5.http.HttpHeaders;
+import org.apache.hc.core5.http.HttpStatus;
+import org.apache.hc.core5.http.Method;
 
 import es.gossan.sage.GSException;
 import es.gossan.sage.utils.GosConnectionException;
 import es.gossan.sage.utils.HTTPUtils;
-import es.gossan.sage.utils.HTTPUtils.METHOD;
 
 public class ConsultaImpagoAPIImpl implements ConsultaImpagoAPI {
 
-    private final ContentType contentType = ContentType.create("text/json", Consts.UTF_8);
+    private final ContentType contentType = ContentType.create("text/json", StandardCharsets.UTF_8);
     private String urlService;
     private String username;
     private String password;
@@ -37,8 +38,8 @@ public class ConsultaImpagoAPIImpl implements ConsultaImpagoAPI {
     private Set<String> getFacturasNewImpagadas() throws GSException {
 
         try {
-            HttpResponse response = HTTPUtils.client.send(METHOD.GET, headers(), urlService, null, null);
-            if (response != null && response.getStatusLine().getStatusCode() == HttpStatus.SC_OK) {
+            ClassicHttpResponse response = HTTPUtils.client.send(Method.GET, headers(), urlService, null, null);
+            if (response != null && response.getCode() == HttpStatus.SC_OK) {
                 return GetImpagatsNewManage.instance.deserialize(HTTPUtils.client.readResponse(response));
             } else {
                 throw new GSException(Arrays.asList(HTTPUtils.client.readResponse(response)));
@@ -50,8 +51,8 @@ public class ConsultaImpagoAPIImpl implements ConsultaImpagoAPI {
 
     private Map<String, String> headers() {
         Map<String, String> headers = new HashMap<>();
-        headers.put("Accept", contentType.toString());
-        headers.put(HTTPUtils.AUTH_HEADER.Authorization.name(), HTTPUtils.client.getBasicAuthenticationHeader(username, password));
+        headers.put(HttpHeaders.ACCEPT, contentType.toString());
+        headers.put(HttpHeaders.AUTHORIZATION, HTTPUtils.client.getBasicAuthenticationHeader(username, password));
         return headers;
     }
 

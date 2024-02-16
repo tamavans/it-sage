@@ -8,4 +8,7 @@ public class GosConnectionException extends Exception {
         super(msg, th);
     }
 
+    public GosConnectionException(String msg) {
+        super(msg);
+    }
 }

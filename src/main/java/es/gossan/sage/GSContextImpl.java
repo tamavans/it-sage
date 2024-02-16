@@ -1,5 +1,6 @@
 package es.gossan.sage;
 
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -7,10 +8,10 @@ import java.util.List;
 import java.util.Map;
 
 import org.apache.commons.lang3.StringUtils;
-import org.apache.http.Consts;
-import org.apache.http.HttpResponse;
-import org.apache.http.HttpStatus;
-import org.apache.http.entity.ContentType;
+import org.apache.hc.core5.http.ClassicHttpResponse;
+import org.apache.hc.core5.http.ContentType;
+import org.apache.hc.core5.http.HttpStatus;
+import org.apache.hc.core5.http.Method;
 import org.apache.log4j.Logger;
 
 import es.gossan.sage.dto.ImpagoDTO;
@@ -20,7 +21,6 @@ import es.gossan.sage.dto.SMandatoDTO;
 import es.gossan.sage.dto.SageKey;
 import es.gossan.sage.utils.GosConnectionException;
 import es.gossan.sage.utils.HTTPUtils;
-import es.gossan.sage.utils.HTTPUtils.METHOD;
 
 // Referenced classes of package es.gossan.sage:
 //            GSContext, GSException, BPCManage
@@ -31,7 +31,7 @@ public class GSContextImpl implements GSContext {
 
     private String urlService = null;
     private String key = null;
-    private final ContentType contentType = ContentType.create("text/xml", Consts.UTF_8);
+    private final ContentType contentType = ContentType.create("text/xml", StandardCharsets.UTF_8);
     private String user = "gossan";
     private String societat;
 
@@ -119,8 +119,9 @@ public class GSContextImpl implements GSContext {
     @Override
     public SageKey getKey(String url, String userKey) throws GSException {
         try {
-            HttpResponse response = HTTPUtils.client.send(METHOD.POST, headers(), url, GetServiceKeyManage.instance.serialize(userKey), contentType);
-            if (response != null && response.getStatusLine().getStatusCode() == HttpStatus.SC_OK) {
+            ClassicHttpResponse response = HTTPUtils.client.send(Method.POST, headers(), url, GetServiceKeyManage.instance.serialize(userKey),
+                    contentType);
+            if (response != null && response.getCode() == HttpStatus.SC_OK) {
                 return new SageKey(GetServiceKeyManage.instance.desSerialize(HTTPUtils.client.readResponse(response)));
             }
         } catch (GosConnectionException e) {
@@ -132,9 +133,9 @@ public class GSContextImpl implements GSContext {
     @Override
     public int getStatusFactures(String factura) throws GSException {
         try {
-            HttpResponse response = HTTPUtils.client.send(METHOD.POST, headers(), urlService,
+            ClassicHttpResponse response = HTTPUtils.client.send(Method.POST, headers(), urlService,
                     GetFacturesManage.instance.serialice(key, factura, societat), contentType);
-            if (response != null && response.getStatusLine().getStatusCode() == HttpStatus.SC_OK) {
+            if (response != null && response.getCode() == HttpStatus.SC_OK) {
                 return GetFacturesManage.instance.deserialize(HTTPUtils.client.readResponse(response));
             } else {
                 throw new GSException(Arrays.asList(HTTPUtils.client.readResponse(response)));
@@ -147,9 +148,9 @@ public class GSContextImpl implements GSContext {
     @Override
     public int pagarFactura(String factura, String banc) throws GSException {
         try {
-            HttpResponse response = HTTPUtils.client.send(METHOD.POST, headers(), urlService, PaymentManage.instance.serialice(key, factura, banc),
-                    contentType);
-            if (response != null && response.getStatusLine().getStatusCode() == HttpStatus.SC_OK) {
+            ClassicHttpResponse response = HTTPUtils.client.send(Method.POST, headers(), urlService,
+                    PaymentManage.instance.serialice(key, factura, banc), contentType);
+            if (response != null && response.getCode() == HttpStatus.SC_OK) {
                 return PaymentManage.instance.deserialize(HTTPUtils.client.readResponse(response));
             } else {
                 throw new GSException(Arrays.asList(HTTPUtils.client.readResponse(response)));
@@ -161,9 +162,9 @@ public class GSContextImpl implements GSContext {
 
     private String addDomContracte(SMandatoDTO dto) throws GSException {
         try {
-            HttpResponse response = HTTPUtils.client.send(METHOD.POST, headers(), urlService,
+            ClassicHttpResponse response = HTTPUtils.client.send(Method.POST, headers(), urlService,
                     AddDomContracteManage.instance.serialice(key, dto, societat), contentType);
-            if (response != null && response.getStatusLine().getStatusCode() == HttpStatus.SC_OK) {
+            if (response != null && response.getCode() == HttpStatus.SC_OK) {
                 return AddDomContracteManage.instance.deserialize(HTTPUtils.client.readResponse(response));
             } else {
                 throw new GSException(Arrays.asList(HTTPUtils.client.readResponse(response)));
@@ -175,9 +176,9 @@ public class GSContextImpl implements GSContext {
 
     private String updateContracte(SClienteDTO dto) throws GSException {
         try {
-            HttpResponse response = HTTPUtils.client.send(METHOD.POST, headers(), urlService, UpdateContracteManage.instance.serialice(key, dto),
-                    contentType);
-            if (response != null && response.getStatusLine().getStatusCode() == HttpStatus.SC_OK) {
+            ClassicHttpResponse response = HTTPUtils.client.send(Method.POST, headers(), urlService,
+                    UpdateContracteManage.instance.serialice(key, dto), contentType);
+            if (response != null && response.getCode() == HttpStatus.SC_OK) {
                 return UpdateContracteManage.instance.deserialize(HTTPUtils.client.readResponse(response));
             } else {
                 throw new GSException(Arrays.asList(HTTPUtils.client.readResponse(response)));
@@ -189,9 +190,9 @@ public class GSContextImpl implements GSContext {
 
     private String addContracte(SClienteDTO dto) throws GSException {
         try {
-            HttpResponse response = HTTPUtils.client.send(METHOD.POST, headers(), urlService, AddContracteManage.instance.serialice(key, dto),
+            ClassicHttpResponse response = HTTPUtils.client.send(Method.POST, headers(), urlService, AddContracteManage.instance.serialice(key, dto),
                     contentType);
-            if (response != null && response.getStatusLine().getStatusCode() == HttpStatus.SC_OK) {
+            if (response != null && response.getCode() == HttpStatus.SC_OK) {
                 return AddContracteManage.instance.deserialize(HTTPUtils.client.readResponse(response));
             } else {
                 throw new GSException(Arrays.asList(HTTPUtils.client.readResponse(response)));
@@ -203,9 +204,9 @@ public class GSContextImpl implements GSContext {
 
     private String updateClient(SClienteDTO dto) throws GSException {
         try {
-            HttpResponse response = HTTPUtils.client.send(METHOD.POST, headers(), urlService, UpdateClientManage.instance.serialice(key, dto),
+            ClassicHttpResponse response = HTTPUtils.client.send(Method.POST, headers(), urlService, UpdateClientManage.instance.serialice(key, dto),
                     contentType);
-            if (response != null && response.getStatusLine().getStatusCode() == HttpStatus.SC_OK) {
+            if (response != null && response.getCode() == HttpStatus.SC_OK) {
                 return UpdateClientManage.instance.deserialize(HTTPUtils.client.readResponse(response));
             } else {
                 throw new GSException(Arrays.asList(HTTPUtils.client.readResponse(response)));
@@ -217,9 +218,9 @@ public class GSContextImpl implements GSContext {
 
     private String addClient(SClienteDTO dto) throws GSException {
         try {
-            HttpResponse response = HTTPUtils.client.send(METHOD.POST, headers(), urlService, AddClientManage.instance.serialice(key, dto, societat),
-                    contentType);
-            if (response != null && response.getStatusLine().getStatusCode() == HttpStatus.SC_OK) {
+            ClassicHttpResponse response = HTTPUtils.client.send(Method.POST, headers(), urlService,
+                    AddClientManage.instance.serialice(key, dto, societat), contentType);
+            if (response != null && response.getCode() == HttpStatus.SC_OK) {
                 return AddClientManage.instance.deserialize(HTTPUtils.client.readResponse(response));
             } else {
                 throw new GSException(Arrays.asList(HTTPUtils.client.readResponse(response)));
@@ -231,9 +232,9 @@ public class GSContextImpl implements GSContext {
 
     private String getClientSage(String url, String key, String nif) throws GSException {
         try {
-            HttpResponse response = HTTPUtils.client.send(METHOD.POST, headers(), url, GetClientSageManage.instance.serialice(key, nif, null, null),
-                    contentType);
-            if (response != null && response.getStatusLine().getStatusCode() == HttpStatus.SC_OK) {
+            ClassicHttpResponse response = HTTPUtils.client.send(Method.POST, headers(), url,
+                    GetClientSageManage.instance.serialice(key, nif, null, null), contentType);
+            if (response != null && response.getCode() == HttpStatus.SC_OK) {
                 return GetClientSageManage.instance.deserialize(HTTPUtils.client.readResponse(response));
             } else {
                 throw new GSException(Arrays.asList(HTTPUtils.client.readResponse(response)));
@@ -245,8 +246,9 @@ public class GSContextImpl implements GSContext {
 
     private List<ImpagoDTO> getFacturasImpagadas() throws GSException {
         try {
-            HttpResponse response = HTTPUtils.client.send(METHOD.POST, headers(), urlService, GetImpagatsManage.instance.serialice(key), contentType);
-            if (response != null && response.getStatusLine().getStatusCode() == HttpStatus.SC_OK) {
+            ClassicHttpResponse response = HTTPUtils.client.send(Method.POST, headers(), urlService, GetImpagatsManage.instance.serialice(key),
+                    contentType);
+            if (response != null && response.getCode() == HttpStatus.SC_OK) {
                 return GetImpagatsManage.instance.deserialize(HTTPUtils.client.readResponse(response));
             } else {
                 throw new GSException(Arrays.asList(HTTPUtils.client.readResponse(response)));
@@ -258,9 +260,9 @@ public class GSContextImpl implements GSContext {
 
     private String updateVenciment(ImpagoDTO dto) throws GSException {
         try {
-            HttpResponse response = HTTPUtils.client.send(METHOD.POST, headers(), urlService,
+            ClassicHttpResponse response = HTTPUtils.client.send(Method.POST, headers(), urlService,
                     UpdateVencimentManage.instance.serialice(key, user, dto), contentType);
-            if (response != null && response.getStatusLine().getStatusCode() == HttpStatus.SC_OK) {
+            if (response != null && response.getCode() == HttpStatus.SC_OK) {
                 return UpdateVencimentManage.instance.deserialize(HTTPUtils.client.readResponse(response));
             } else {
                 throw new GSException(Arrays.asList(HTTPUtils.client.readResponse(response)));
