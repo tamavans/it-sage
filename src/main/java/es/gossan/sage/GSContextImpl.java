@@ -14,13 +14,13 @@ import org.apache.hc.core5.http.HttpStatus;
 import org.apache.hc.core5.http.Method;
 import org.apache.log4j.Logger;
 
+import es.gossan.helpers.http.GosConnectionException;
+import es.gossan.helpers.http.HTTPUtils;
 import es.gossan.sage.dto.ImpagoDTO;
 import es.gossan.sage.dto.SClienteDTO;
 import es.gossan.sage.dto.SFacturaDTO;
 import es.gossan.sage.dto.SMandatoDTO;
 import es.gossan.sage.dto.SageKey;
-import es.gossan.sage.utils.GosConnectionException;
-import es.gossan.sage.utils.HTTPUtils;
 
 // Referenced classes of package es.gossan.sage:
 //            GSContext, GSException, BPCManage

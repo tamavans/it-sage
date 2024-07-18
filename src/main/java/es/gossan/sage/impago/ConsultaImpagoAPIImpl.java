@@ -13,9 +13,9 @@ import org.apache.hc.core5.http.HttpHeaders;
 import org.apache.hc.core5.http.HttpStatus;
 import org.apache.hc.core5.http.Method;
 
+import es.gossan.helpers.http.GosConnectionException;
+import es.gossan.helpers.http.HTTPUtils;
 import es.gossan.sage.GSException;
-import es.gossan.sage.utils.GosConnectionException;
-import es.gossan.sage.utils.HTTPUtils;
 
 public class ConsultaImpagoAPIImpl implements ConsultaImpagoAPI {
 
@@ -52,7 +52,7 @@ public class ConsultaImpagoAPIImpl implements ConsultaImpagoAPI {
     private Map<String, String> headers() {
         Map<String, String> headers = new HashMap<>();
         headers.put(HttpHeaders.ACCEPT, contentType.toString());
-        headers.put(HttpHeaders.AUTHORIZATION, HTTPUtils.client.getBasicAuthenticationHeader(username, password));
+        headers.putAll(HTTPUtils.client.headerHttpBasicAuth(username, password));
         return headers;
     }
 
