@@ -8,13 +8,13 @@ import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathFactory;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger; import org.slf4j.LoggerFactory;
 import org.w3c.dom.Document;
 
 public enum GetFacturesManage {
     instance;
 
-    private static final Logger logger = Logger.getLogger(GetFacturesManage.class);
+    private static final Logger logger = LoggerFactory.getLogger(GetFacturesManage.class);
 
     public String serialice(String key, String factura, String societat) {
         StringBuilder sbuild = new StringBuilder(

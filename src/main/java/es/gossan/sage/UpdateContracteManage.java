@@ -9,14 +9,14 @@ import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathFactory;
 
 import org.apache.commons.lang3.StringUtils;
-import org.apache.log4j.Logger;
+import org.slf4j.Logger; import org.slf4j.LoggerFactory;
 import org.w3c.dom.Document;
 
 import es.gossan.sage.dto.SClienteDTO;
 
 public enum UpdateContracteManage {
     instance;
-    private static final Logger logger = Logger.getLogger(UpdateContracteManage.class);
+    private static final Logger logger = LoggerFactory.getLogger(UpdateContracteManage.class);
 
     public String serialice(String key, SClienteDTO dto) {
         StringBuilder sbuild = new StringBuilder("<soap:Envelope  xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">");

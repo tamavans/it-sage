@@ -4,7 +4,7 @@ import java.io.IOException;
 import java.util.HashSet;
 import java.util.Set;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger; import org.slf4j.LoggerFactory;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -17,7 +17,7 @@ public enum GetImpagatsNewManage {
     private static final String NUM = "NUM";
     private static final String RESOURCES = "$resources";
 
-    private static final Logger logger = Logger.getLogger(GetImpagatsNewManage.class);
+    private static final Logger logger = LoggerFactory.getLogger(GetImpagatsNewManage.class);
 
     public Set<String> deserialize(String content) throws GSException {
         logger.info("RES: " + content);

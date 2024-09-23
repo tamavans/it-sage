@@ -12,7 +12,7 @@ import org.apache.hc.core5.http.ClassicHttpResponse;
 import org.apache.hc.core5.http.ContentType;
 import org.apache.hc.core5.http.HttpStatus;
 import org.apache.hc.core5.http.Method;
-import org.apache.log4j.Logger;
+import org.slf4j.Logger; import org.slf4j.LoggerFactory;
 
 import es.gossan.helpers.http.GosConnectionException;
 import es.gossan.helpers.http.HTTPUtils;
@@ -27,7 +27,7 @@ import es.gossan.sage.dto.SageKey;
 
 public class GSContextImpl implements GSContext {
 
-    private static final Logger logger = Logger.getLogger(GSContextImpl.class);
+    private static final Logger logger = LoggerFactory.getLogger(GSContextImpl.class);
 
     private String urlService = null;
     private String key = null;

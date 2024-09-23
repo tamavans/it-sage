@@ -11,13 +11,13 @@ import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathFactory;
 
 import org.apache.commons.lang3.StringUtils;
-import org.apache.log4j.Logger;
+import org.slf4j.Logger; import org.slf4j.LoggerFactory;
 import org.w3c.dom.Document;
 
 public enum PaymentManage {
     instance;
 
-    private static final Logger logger = Logger.getLogger(PaymentManage.class);
+    private static final Logger logger = LoggerFactory.getLogger(PaymentManage.class);
 
     public String serialice(String key, String factura, String banc) {
         StringBuilder sbuild = new StringBuilder(

@@ -15,7 +15,7 @@ import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathException;
 import javax.xml.xpath.XPathFactory;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger; import org.slf4j.LoggerFactory;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
@@ -25,7 +25,7 @@ import es.gossan.sage.dto.ImpagoDTO;
 
 public enum GetImpagatsManage {
     instance;
-    private static final Logger logger = Logger.getLogger(GetImpagatsManage.class);
+    private static final Logger logger = LoggerFactory.getLogger(GetImpagatsManage.class);
 
     public String serialice(String key) {
         StringBuilder sbuild = new StringBuilder("<soap:Envelope  xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">");

@@ -13,7 +13,7 @@ import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathException;
 import javax.xml.xpath.XPathFactory;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger; import org.slf4j.LoggerFactory;
 import org.w3c.dom.Document;
 import org.xml.sax.SAXException;
 
@@ -22,7 +22,7 @@ import es.gossan.sage.dto.SMandatoDTO;
 public enum AddDomContracteManage {
     instance;
 
-    private static final Logger logger = Logger.getLogger(AddDomContracteManage.class);
+    private static final Logger logger = LoggerFactory.getLogger(AddDomContracteManage.class);
 
     public String serialice(String key, SMandatoDTO mandato, String societat) {
         StringBuilder sbuild = new StringBuilder("<soap:Envelope  xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">");

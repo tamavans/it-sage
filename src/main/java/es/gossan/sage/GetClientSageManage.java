@@ -12,14 +12,14 @@ import javax.xml.xpath.XPathException;
 import javax.xml.xpath.XPathFactory;
 
 import org.apache.commons.lang3.StringUtils;
-import org.apache.log4j.Logger;
+import org.slf4j.Logger; import org.slf4j.LoggerFactory;
 import org.w3c.dom.Document;
 import org.xml.sax.SAXException;
 
 public enum GetClientSageManage {
     instance;
 
-    private static final Logger logger = Logger.getLogger(GetClientSageManage.class);
+    private static final Logger logger = LoggerFactory.getLogger(GetClientSageManage.class);
 
     public String serialice(String key, String idFiscal, String tipoIdFiscal, String contrato) {
         StringBuilder sbuild = new StringBuilder("<soap:Envelope  xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">");

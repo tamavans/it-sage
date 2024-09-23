@@ -13,7 +13,7 @@ import javax.xml.xpath.XPathException;
 import javax.xml.xpath.XPathFactory;
 
 import org.apache.commons.lang3.StringUtils;
-import org.apache.log4j.Logger;
+import org.slf4j.Logger; import org.slf4j.LoggerFactory;
 import org.w3c.dom.Document;
 import org.xml.sax.SAXException;
 
@@ -22,7 +22,7 @@ import es.gossan.sage.dto.SClienteDTO;
 public enum AddClientManage {
     instance;
 
-    private static final Logger logger = Logger.getLogger(AddClientManage.class);
+    private static final Logger logger = LoggerFactory.getLogger(AddClientManage.class);
 
     public String serialice(String key, SClienteDTO dto, String societat) {
         StringBuilder sbuild = new StringBuilder("<soap:Envelope  xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">");

@@ -8,14 +8,14 @@ import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathFactory;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger; import org.slf4j.LoggerFactory;
 import org.w3c.dom.Document;
 
 import es.gossan.sage.dto.ImpagoDTO;
 
 public enum UpdateVencimentManage {
     instance;
-    private static final Logger logger = Logger.getLogger(UpdateVencimentManage.class);
+    private static final Logger logger = LoggerFactory.getLogger(UpdateVencimentManage.class);
 
     public String serialice(String key, String user, ImpagoDTO dto) {
         StringBuilder sbuild = new StringBuilder("<soap:Envelope  xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">");

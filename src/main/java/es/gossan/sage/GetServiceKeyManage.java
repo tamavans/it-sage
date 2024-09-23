@@ -8,7 +8,7 @@ import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathFactory;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger; import org.slf4j.LoggerFactory;
 import org.w3c.dom.Document;
 
 /**
@@ -21,7 +21,7 @@ public enum GetServiceKeyManage {
 
     instance;
 
-    private Logger logger = Logger.getLogger(GetServiceKeyManage.class);
+    private Logger logger = LoggerFactory.getLogger(GetServiceKeyManage.class);
 
     public String serialize(String keyClient) {
         StringBuilder sbuild = new StringBuilder();
