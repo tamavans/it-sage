@@ -4,7 +4,6 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
-import java.util.Arrays;
 
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -13,11 +12,13 @@ import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathException;
 import javax.xml.xpath.XPathFactory;
 
-import org.slf4j.Logger; import org.slf4j.LoggerFactory;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.w3c.dom.Document;
 import org.xml.sax.SAXException;
 
 import es.gossan.sage.dto.SMandatoDTO;
+import es.gossan.sage.exceptions.GSBusinessException;
 
 public enum AddDomContracteManage {
     instance;
@@ -52,7 +53,7 @@ public enum AddDomContracteManage {
         return sbuild.toString();
     }
 
-    public String deserialize(String xml) throws GSException {
+    public String deserialize(String xml) throws GSBusinessException {
         logger.info("RES: " + xml);
         if (xml != null && xml.trim().length() > 0) {
             try {
@@ -64,8 +65,7 @@ public enum AddDomContracteManage {
                 if (estado == 0) {
                     return xPath.compile("//AddDomContracteResponse/ESIT_ResultSAGEX3/Result").evaluate(doc);
                 } else {
-                    throw new GSException(
-                            Arrays.asList(xPath.compile("//AddDomContracteResponse/ESIT_ResultSAGEX3/ErrorMessages/string").evaluate(doc)));
+                    throw new GSBusinessException(xPath.compile("//AddDomContracteResponse/ESIT_ResultSAGEX3/ErrorMessages/string").evaluate(doc));
                 }
             } catch (SAXException | IOException | XPathException | ParserConfigurationException e) {
                 logger.error(e.getMessage(), e);

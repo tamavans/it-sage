@@ -3,7 +3,6 @@ package es.gossan.sage;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
 
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -13,11 +12,13 @@ import javax.xml.xpath.XPathException;
 import javax.xml.xpath.XPathFactory;
 
 import org.apache.commons.lang3.StringUtils;
-import org.slf4j.Logger; import org.slf4j.LoggerFactory;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.w3c.dom.Document;
 import org.xml.sax.SAXException;
 
 import es.gossan.sage.dto.SClienteDTO;
+import es.gossan.sage.exceptions.GSBusinessException;
 
 public enum AddClientManage {
     instance;
@@ -98,7 +99,7 @@ public enum AddClientManage {
         return sbuild.toString();
     }
 
-    public String deserialize(String xml) throws GSException {
+    public String deserialize(String xml) throws GSBusinessException {
         logger.info("RES: " + xml);
         if (xml != null && xml.trim().length() > 0) {
             try {
@@ -110,7 +111,7 @@ public enum AddClientManage {
                 if (estado == 0) {
                     return xPath.compile("//AddClientResponse/ESIT_ResultSAGEX3/Result").evaluate(doc);
                 } else {
-                    throw new GSException(Arrays.asList(xPath.compile("//AddClientResponse/ESIT_ResultSAGEX3/ErrorMessages/string").evaluate(doc)));
+                    throw new GSBusinessException(xPath.compile("//AddClientResponse/ESIT_ResultSAGEX3/ErrorMessages/string").evaluate(doc));
                 }
 
             } catch (SAXException | IOException | XPathException | ParserConfigurationException e) {

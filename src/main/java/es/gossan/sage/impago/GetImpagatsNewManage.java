@@ -9,7 +9,7 @@ import org.slf4j.Logger; import org.slf4j.LoggerFactory;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import es.gossan.sage.GSException;
+import es.gossan.sage.exceptions.GSBusinessException;
 
 public enum GetImpagatsNewManage {
     instance;
@@ -19,7 +19,7 @@ public enum GetImpagatsNewManage {
 
     private static final Logger logger = LoggerFactory.getLogger(GetImpagatsNewManage.class);
 
-    public Set<String> deserialize(String content) throws GSException {
+    public Set<String> deserialize(String content) throws GSBusinessException {
         logger.info("RES: " + content);
 
         if (content == null || content.trim().length() == 0)

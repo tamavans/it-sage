@@ -16,6 +16,8 @@ import org.slf4j.Logger; import org.slf4j.LoggerFactory;
 import org.w3c.dom.Document;
 import org.xml.sax.SAXException;
 
+import es.gossan.sage.exceptions.GSBusinessException;
+
 public enum GetClientSageManage {
     instance;
 
@@ -36,7 +38,7 @@ public enum GetClientSageManage {
         return sbuild.toString();
     }
 
-    public String deserialize(String xml) throws GSException {
+    public String deserialize(String xml) throws GSBusinessException {
         logger.info("RES: " + xml);
         if (xml != null && xml.trim().length() > 0) {
             try {

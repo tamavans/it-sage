@@ -4,7 +4,6 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 import javax.xml.parsers.DocumentBuilder;
@@ -15,16 +14,19 @@ import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathException;
 import javax.xml.xpath.XPathFactory;
 
-import org.slf4j.Logger; import org.slf4j.LoggerFactory;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 import org.xml.sax.SAXException;
 
 import es.gossan.sage.dto.ImpagoDTO;
+import es.gossan.sage.exceptions.GSBusinessException;
 
 public enum GetImpagatsManage {
     instance;
+
     private static final Logger logger = LoggerFactory.getLogger(GetImpagatsManage.class);
 
     public String serialice(String key) {
@@ -36,7 +38,7 @@ public enum GetImpagatsManage {
         return sbuild.toString();
     }
 
-    public List<ImpagoDTO> deserialize(String xml) throws GSException {
+    public List<ImpagoDTO> deserialize(String xml) throws GSBusinessException {
         logger.info("RES: " + xml);
 
         if (xml == null || xml.trim().length() == 0)
@@ -77,8 +79,7 @@ public enum GetImpagatsManage {
                     amtCUR = payCUR = "";
                 }
             } else {
-                throw new GSException(
-                        Arrays.asList(xPath.compile("//GetImpagatsEPHOSResponse/ESIT_ResultSAGEX3/ErrorMessages/string").evaluate(doc)));
+                throw new GSBusinessException(xPath.compile("//GetImpagatsEPHOSResponse/ESIT_ResultSAGEX3/ErrorMessages/string").evaluate(doc));
             }
         } catch (SAXException | IOException | XPathException | ParserConfigurationException e) {
             logger.error(e.getMessage(), e);

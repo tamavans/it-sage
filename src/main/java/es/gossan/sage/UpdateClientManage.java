@@ -2,20 +2,22 @@ package es.gossan.sage;
 
 import java.io.ByteArrayInputStream;
 import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
 
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathFactory;
 
-import org.slf4j.Logger; import org.slf4j.LoggerFactory;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.w3c.dom.Document;
 
 import es.gossan.sage.dto.SClienteDTO;
+import es.gossan.sage.exceptions.GSBusinessException;
 
 public enum UpdateClientManage {
     instance;
+
     private static final Logger logger = LoggerFactory.getLogger(UpdateClientManage.class);
 
     public String serialice(String key, SClienteDTO dto) {
@@ -36,7 +38,7 @@ public enum UpdateClientManage {
         return sbuild.toString();
     }
 
-    public String deserialize(String xml) throws GSException {
+    public String deserialize(String xml) throws GSBusinessException {
         logger.info("RES: " + xml);
         if (xml != null && xml.trim().length() > 0) {
             try {
@@ -49,8 +51,7 @@ public enum UpdateClientManage {
                     if (estado == 0) {
                         return xPath.compile("//UpdateClientResponse/ESIT_ResultSAGEX3/Result").evaluate(doc);
                     } else {
-                        throw new GSException(
-                                Arrays.asList(xPath.compile("//UpdateClientResponse/ESIT_ResultSAGEX3/ErrorMessages/string").evaluate(doc)));
+                        throw new GSBusinessException(xPath.compile("//UpdateClientResponse/ESIT_ResultSAGEX3/ErrorMessages/string").evaluate(doc));
                     }
                 } catch (Exception ex) {
                     logger.error(ex.getMessage(), ex);

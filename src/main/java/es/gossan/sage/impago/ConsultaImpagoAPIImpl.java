@@ -1,7 +1,6 @@
 package es.gossan.sage.impago;
 
 import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
@@ -15,7 +14,7 @@ import org.apache.hc.core5.http.Method;
 
 import es.gossan.helpers.http.GosConnectionException;
 import es.gossan.helpers.http.HTTPUtils;
-import es.gossan.sage.GSException;
+import es.gossan.sage.exceptions.GSBusinessException;
 
 public class ConsultaImpagoAPIImpl implements ConsultaImpagoAPI {
 
@@ -31,21 +30,21 @@ public class ConsultaImpagoAPIImpl implements ConsultaImpagoAPI {
     }
 
     @Override
-    public Set<String> obtenerImpagosNew() throws GSException {
+    public Set<String> obtenerImpagosNew() throws GSBusinessException {
         return getFacturasNewImpagadas();
     }
 
-    private Set<String> getFacturasNewImpagadas() throws GSException {
+    private Set<String> getFacturasNewImpagadas() throws GSBusinessException {
 
         try {
             ClassicHttpResponse response = HTTPUtils.client.send(Method.GET, headers(), urlService, null, null);
             if (response != null && response.getCode() == HttpStatus.SC_OK) {
                 return GetImpagatsNewManage.instance.deserialize(HTTPUtils.client.readResponse(response));
             } else {
-                throw new GSException(Arrays.asList(HTTPUtils.client.readResponse(response)));
+                throw new GSBusinessException(HTTPUtils.client.readResponse(response));
             }
         } catch (GosConnectionException e) {
-            throw new GSException(e, Arrays.asList("Consulta Impagos: Error al conectar con Sage"));
+            throw new GSBusinessException("Consulta Impagos: Error al conectar con Sage", e);
         }
     }
 
